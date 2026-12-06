@@ -36,3 +36,6 @@ cv/
 
 # Impeccable (critique snapshots, live server)
 .impeccable/
+
+# configuración local del editor
+.vscode/
