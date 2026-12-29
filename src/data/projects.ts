@@ -59,8 +59,8 @@ export const projects = [
       en: "Pide Sano - Healthy-only food delivery",
     },
     description: {
-      es: "Marketplace de delivery donde solo se vende comida saludable, con un piloto previsto en Osorno. Monorepo con una API en Go, tres apps en Expo (comercios, repartidores y clientes), tres aplicaciones web en Next.js (consola de operaciones, portal de comercios y sitio público) e infraestructura como código con Terraform. Dirijo el producto y su desarrollo, apoyado en agentes de IA.",
-      en: "Delivery marketplace that only sells healthy food, with a pilot planned in Osorno. Monorepo with a Go API, three Expo apps (merchants, couriers and customers), three Next.js web applications (operations console, merchant portal and public website) and infrastructure as code with Terraform. I lead the product and its development, supported by AI agents.",
+      es: "Marketplace de delivery donde solo se vende comida saludable, con un piloto previsto en Osorno. Monorepo con una API en Go, tres apps en Expo (comercios, repartidores y clientes), tres aplicaciones web en Next.js (consola de operaciones, portal de comercios y sitio público) e infraestructura como código para Google Cloud con Terraform. Dirijo el producto y su desarrollo, apoyado en agentes de IA.",
+      en: "Delivery marketplace that only sells healthy food, with a pilot planned in Osorno. Monorepo with a Go API, three Expo apps (merchants, couriers and customers), three Next.js web applications (operations console, merchant portal and public website) and infrastructure as code for Google Cloud with Terraform. I lead the product and its development, supported by AI agents.",
     },
     image: { es: "/projects/pide-sano.svg", en: "/projects/pide-sano.en.svg" },
     tags: ["GO", "EXPO", "NEXT", "POSTGRESQL", "GOOGLECLOUD"],
