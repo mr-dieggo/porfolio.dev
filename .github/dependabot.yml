@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: "npm" # también cubre pnpm
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "chore"
+    groups:
+      # Un solo PR al mes con lo menor; cada versión mayor llega en su propio PR
+      menores:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+      seguridad:
+        applies-to: security-updates
+        patterns: ["*"]
