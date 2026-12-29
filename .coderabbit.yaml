@@ -18,7 +18,7 @@ reviews:
   path_instructions:
     - path: "src/**"
       instructions: |
-        Sitio estático bilingüe con Astro 4 y Tailwind 3. Español en `/` e
+        Sitio estático bilingüe con Astro 7 y Tailwind 3. Español en `/` e
         inglés en `/en/`.
         - El texto visible de las páginas sale de `src/i18n/ui.ts` o
           `src/data/`, con sus versiones `es` y `en`, y las dos dicen lo mismo. Los ids de sección
@@ -27,7 +27,7 @@ reviews:
           es solo por correo.
     - path: "src/**/*.astro"
       instructions: |
-        - El sitio usa ViewTransitions: los scripts deben seguir funcionando
+        - El sitio navega con `ClientRouter` (view transitions): los scripts deben seguir funcionando
           después de navegar, sin registrar listeners dos veces.
         - Revisa accesibilidad (foco visible, nombre accesible, contraste en
           modo claro y oscuro, `prefers-reduced-motion`).
