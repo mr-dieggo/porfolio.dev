@@ -69,7 +69,7 @@ export function homeMarkdown(lang: Lang): string {
     for (const item of service.items[lang]) out.push(`- ${item}`)
     out.push("")
     out.push(
-      service.proof
+      `${t["services.proof"]} ` + service.proof
         .map(({ label, href }) => `[${label[lang]}](${href.startsWith("#") ? home(lang) + href : href})`)
         .join(" · "),
       "",
@@ -100,14 +100,14 @@ export function homeMarkdown(lang: Lang): string {
 
 export function llmsTxt(): string {
   const en = ui.en
-  const link = (p: ProjectEntry) => p.github ?? p.link ?? `${home("en")}#proyectos`
+  const link = (p: ProjectEntry) => p.github ?? p.link ?? `${home("en")}#${p.id}`
   const featured = PROJECT_LIST.filter((p) => !p.experiment)
   const experiments = PROJECT_LIST.filter((p) => p.experiment)
 
   return [
     "# Diego Molina",
     "",
-    `> ${en["hero.role"]} (Ingeniero Civil en Informática, Universidad de Los Lagos, 2025) ${en["hero.from"]}. Full-stack developer, co-founder of Pide Sano SpA, with experience in IT support and cybersecurity. ${en["hero.seeking"]} Also offers IT services in Osorno and remotely.`,
+    `> ${en["hero.role"]} (Ingeniero Civil en Informática, Universidad de Los Lagos, 2025) ${en["hero.from"]}. Full-stack developer, co-founder of Pide Sano SpA, with experience in IT support and cybersecurity. Available for full-time roles in software development, IT management or cybersecurity, remote or on-site; lives in Osorno and can relocate. Also offers IT services in Osorno and remotely.`,
     "",
     `The site is bilingual: Spanish at ${home("es")} and English at ${home("en")}. Contact is by email only (${EMAIL}); the phone number is shared by email on request.`,
     "",

@@ -22,7 +22,7 @@ const THEMES = [
     type="button"
     aria-expanded="false"
     aria-controls="themes-menu"
-    class="appearance-none border-none flex p-1.5 -m-1.5 rounded-full hover:scale-125 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500"
+    class="appearance-none border-none flex p-1.5 -m-1.5 rounded-full hover:scale-125 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 dark:focus-visible:ring-yellow-500"
   >
     <span class="sr-only">{t("theme.choose")}</span>
     <SunIcon id="light" class="theme-toggle-icon size-5 transition-all" />
@@ -48,7 +48,7 @@ const THEMES = [
               type="button"
               data-theme={value}
               aria-pressed="false"
-              class="themes-menu-option group flex w-full items-center justify-between gap-3 text-left px-2 py-1.5 rounded-sm hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 aria-pressed:font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500"
+              class="themes-menu-option group flex w-full items-center justify-between gap-3 text-left px-2 py-1.5 rounded-sm hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 aria-pressed:font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 dark:focus-visible:ring-yellow-500"
             >
               {label}
               <CheckIcon class="invisible size-4 shrink-0 group-aria-pressed:visible" aria-hidden="true" />
@@ -86,7 +86,7 @@ const THEMES = [
   const SYSTEM: ThemePreference = "system"
   const THEME_STORAGE_KEY = "theme"
 
-  // Used when the browser blocks storage: the choice lasts until the page closes
+  // Used when the browser blocks storage: the choice lasts until the next full page load
   let sessionTheme: ThemePreference = SYSTEM
 
   let remove: (() => void) | null = null
@@ -183,6 +183,5 @@ const THEMES = [
   document.addEventListener('astro:after-swap', () => {
     updateTheme();
     attachListeners();
-    window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
   })
 </script>

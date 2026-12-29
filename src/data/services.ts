@@ -63,7 +63,7 @@ export const services = [
     title: { es: "Soporte técnico", en: "Tech support" },
     description: {
       es: "Mantención y puesta a punto de equipos, en persona en Osorno o por control remoto.",
-      en: "Computer maintenance and tune-ups, in person in Osorno or by remote control.",
+      en: "Computer maintenance and tune-ups, in person in Osorno or remotely.",
     },
     items: {
       es: [

@@ -10,7 +10,7 @@ const external = /^https?:\/\//.test(String(href))
   href={href}
   target={external ? "_blank" : undefined}
   rel={external ? "noopener noreferrer" : undefined}
-  class={`inline-flex items-center gap-1.5 max-w-fit font-medium text-amber-700 dark:text-yellow-200 dark:hover:text-yellow-300 hover:text-amber-900 hover:underline underline-offset-4 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 ${className}`}
+  class={`inline-flex items-center gap-1.5 max-w-fit font-medium text-amber-700 dark:text-yellow-200 dark:hover:text-yellow-300 hover:text-amber-900 hover:underline underline-offset-4 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 dark:focus-visible:ring-yellow-500 ${className}`}
 >
   <slot />
   {external && <ExternalLink class="size-4 shrink-0" aria-hidden="true" />}

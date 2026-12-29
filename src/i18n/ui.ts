@@ -30,7 +30,7 @@ const es = {
   "hero.from": "de Osorno, Chile",
   "hero.summary":
     "Desarrollo software full-stack, aplicaciones de escritorio con IA local y herramientas de **ciberseguridad**.",
-  "hero.seeking": 
+  "hero.seeking":
     "Busco jornada completa en desarrollo de software, gestión de TI o ciberseguridad, en remoto o presencial. Vivo en Osorno y puedo trasladarme a Santiago u otra ciudad.",
   "hero.linksLabel": "Redes sociales y contacto",
   "hero.contact": "Contáctame",
@@ -124,7 +124,7 @@ const en: Record<UIKey, string> = {
   "hero.from": "from Osorno, Chile",
   "hero.summary":
     "I build full-stack software, desktop apps with local AI and **cybersecurity** tools.",
-  "hero.seeking": 
+  "hero.seeking":
     "Looking for a full-time role in software development, IT management or cybersecurity, remote or on-site. I live in Osorno and can relocate to Santiago or another city.",
   "hero.linksLabel": "Social links and contact",
   "hero.contact": "Contact me",

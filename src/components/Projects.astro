@@ -178,7 +178,7 @@ const EXPERIMENTS = PROJECTS.filter((project) => project.experiment)
       aria-expanded="false"
       data-more={t("projects.readMore")}
       data-less={t("projects.readLess")}
-      class="project-desc-toggle hidden self-start py-2 text-sm font-medium text-amber-700 dark:text-yellow-200 hover:underline underline-offset-4 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500"
+      class="project-desc-toggle hidden self-start py-2 text-sm font-medium text-amber-700 dark:text-yellow-200 hover:underline underline-offset-4 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 dark:focus-visible:ring-yellow-500"
     >
       {t("projects.readMore")}
     </button>
@@ -210,8 +210,8 @@ const EXPERIMENTS = PROJECTS.filter((project) => project.experiment)
     <div class="mt-16">
       <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100">{t("projects.experiments")}</h3>
       <ul class="mt-2 divide-y divide-gray-200 dark:divide-white/10">
-        {EXPERIMENTS.map(({ title, description, tags, link, github }) => (
-          <li class="flex flex-col gap-3 py-5 md:flex-row md:items-center md:justify-between md:gap-8">
+        {EXPERIMENTS.map(({ id, title, description, tags, link, github }) => (
+          <li id={id} class="scroll-mt-24 flex flex-col gap-3 py-5 md:flex-row md:items-center md:justify-between md:gap-8">
             <div class="max-w-lg">
               <h4 class="font-semibold text-gray-800 dark:text-gray-100">{title}</h4>
               <p class="mt-1 text-sm text-gray-700 dark:text-gray-400 text-pretty">{description}</p>
