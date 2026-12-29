@@ -17,6 +17,12 @@ export type TagKey =
   | "VITE"
   | "GOOGLECLOUD"
   | "SQLITE"
+  | "DOCKER"
+  | "FFMPEG"
+  | "NMAP"
+  | "PARAMIKO"
+  | "FLET"
+  | "WHISPER"
   | "CLOUDFLARE"
 
 /** Plain tag names, for the Markdown and llms.txt versions of the site */
@@ -37,10 +43,18 @@ export const tagNames: Record<TagKey, string> = {
   VITE: "Vite",
   GOOGLECLOUD: "Google Cloud",
   SQLITE: "SQLite",
+  DOCKER: "Docker",
+  FFMPEG: "FFmpeg",
+  NMAP: "Nmap",
+  PARAMIKO: "Paramiko",
+  FLET: "Flet",
+  WHISPER: "whisper.cpp",
   CLOUDFLARE: "Cloudflare Workers",
 }
 
 export interface ProjectEntry {
+  /** Anchor on the page, the same in both languages */
+  id: string
   title: Localized
   description: Localized
   /** Cover image per language (the covers carry text) */
@@ -54,13 +68,14 @@ export interface ProjectEntry {
 
 export const projects = [
   {
+    id: "pide-sano",
     title: {
       es: "Pide Sano - Delivery solo de comida saludable",
       en: "Pide Sano - Healthy-only food delivery",
     },
     description: {
-      es: "Marketplace de delivery donde solo se vende comida saludable, con un piloto previsto en Osorno. Monorepo con una API en Go, tres apps en Expo (comercios, repartidores y clientes), tres aplicaciones web en Next.js (consola de operaciones, portal de comercios y sitio público) e infraestructura como código para Google Cloud con Terraform. Dirijo el producto y su desarrollo, apoyado en agentes de IA.",
-      en: "Delivery marketplace that only sells healthy food, with a pilot planned in Osorno. Monorepo with a Go API, three Expo apps (merchants, couriers and customers), three Next.js web applications (operations console, merchant portal and public website) and infrastructure as code for Google Cloud with Terraform. I lead the product and its development, supported by AI agents.",
+      es: "Marketplace de delivery donde solo se vende comida saludable, con un piloto previsto en Osorno. Monorepo con una API en Go, tres apps en Expo (comercios, repartidores y clientes), tres aplicaciones web en Next.js (consola de operaciones, portal de comercios y sitio público) e infraestructura como código para Google Cloud con Terraform.",
+      en: "Delivery marketplace that only sells healthy food, with a pilot planned in Osorno. Monorepo with a Go API, three Expo apps (merchants, couriers and customers), three Next.js web applications (operations console, merchant portal and public website) and infrastructure as code for Google Cloud with Terraform.",
     },
     image: { es: "/projects/pide-sano.svg", en: "/projects/pide-sano.en.svg" },
     tags: ["GO", "EXPO", "NEXT", "POSTGRESQL", "GOOGLECLOUD"],
@@ -70,6 +85,7 @@ export const projects = [
     },
   },
   {
+    id: "picir",
     title: {
       es: "PICIR - Plataforma de ciberseguridad para redes internas",
       en: "PICIR - Cybersecurity platform for internal networks",
@@ -80,9 +96,10 @@ export const projects = [
     },
     github: "https://github.com/mr-dieggo/PICIR",
     image: { es: "/projects/picir.svg", en: "/projects/picir.en.svg" },
-    tags: ["PYTHON", "QT", "SQLITE"],
+    tags: ["PYTHON", "QT", "NMAP", "PARAMIKO", "SQLITE"],
   },
   {
+    id: "job-sniper",
     title: {
       es: "Job Sniper - Ofertas de empleo en Discord",
       en: "Job Sniper - Job postings on Discord",
@@ -93,10 +110,11 @@ export const projects = [
     },
     github: "https://github.com/NikoMalek/job-sniper-discord-bot",
     image: { es: "/projects/job-sniper.svg", en: "/projects/job-sniper.en.svg" },
-    tags: ["GO", "SQLITE", "CLOUDFLARE"],
+    tags: ["GO", "SQLITE", "CLOUDFLARE", "DOCKER"],
     note: { es: "Colaborador · código abierto", en: "Contributor · open source" },
   },
   {
+    id: "transcriptor",
     title: {
       es: "Transcriptor multimedia con IA local",
       en: "Multimedia transcriber with local AI",
@@ -107,9 +125,10 @@ export const projects = [
     },
     github: "https://github.com/donmcontreras/Whisper-Transcriptor",
     image: { es: "/projects/transcriptor.svg", en: "/projects/transcriptor.en.svg" },
-    tags: ["PYTHON"],
+    tags: ["PYTHON", "FLET", "WHISPER", "FFMPEG"],
   },
   {
+    id: "inventario-pjud",
     title: {
       es: "Inventario PJUD - Gestor de inventario web",
       en: "PJUD Inventory - Web inventory manager",
@@ -123,6 +142,7 @@ export const projects = [
     note: { es: "Repositorio privado", en: "Private repository" },
   },
   {
+    id: "mi-taller",
     title: {
       es: "Mi Taller - Gestión para un taller automotriz",
       en: "Mi Taller - Management for an auto body shop",
@@ -136,6 +156,7 @@ export const projects = [
     tags: ["REACT", "NODE", "EXPRESS", "MYSQL"],
   },
   {
+    id: "cloud-ram",
     title: {
       es: "Cloud RAM - Descarga RAM desde la nube",
       en: "Cloud RAM - Download RAM from the cloud",
@@ -150,6 +171,7 @@ export const projects = [
     experiment: true,
   },
   {
+    id: "departure-time",
     title: {
       es: "Departure Time - Cuentas regresivas",
       en: "Departure Time - Countdowns",

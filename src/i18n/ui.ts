@@ -14,6 +14,7 @@ const es = {
   "nav.services": "Servicios",
   "nav.about": "Sobre mí",
   "nav.contact": "Contacto",
+  "nav.skip": "Saltar al contenido",
 
   "lang.switch": "Ver en inglés",
 
@@ -29,14 +30,16 @@ const es = {
   "hero.from": "de Osorno, Chile",
   "hero.summary":
     "Desarrollo software full-stack, aplicaciones de escritorio con IA local y herramientas de **ciberseguridad**.",
-  "hero.seeking": "Busco roles en desarrollo de software, gestión de TI o ciberseguridad.",
+  "hero.seeking": 
+    "Busco jornada completa en desarrollo de software, gestión de TI o ciberseguridad, en remoto o presencial. Vivo en Osorno y puedo trasladarme a Santiago u otra ciudad.",
   "hero.linksLabel": "Redes sociales y contacto",
   "hero.contact": "Contáctame",
+  "hero.servicesQuestion": "¿Necesitas un servicio informático?",
+  "hero.servicesLink": "Ver servicios",
   "cv.label": "Currículum",
   "cv.href": "/CV-Diego-Molina.pdf",
 
   "experience.title": "Experiencia laboral",
-  "experience.learnMore": "Saber más sobre",
 
   "projects.title": "Proyectos",
   "projects.code": "Código",
@@ -46,8 +49,12 @@ const es = {
   "projects.readLess": "Leer menos",
 
   "services.title": "Servicios",
+  "services.intro":
+    "Trabajos independientes para tu casa, oficina o negocio, en Osorno o a distancia.",
+  "services.proof": "Ejemplos:",
   "services.cta":
-    "¿Necesitas alguno de estos servicios? Escríbeme y te respondo con una propuesta. Si prefieres conversarlo por teléfono, pídeme el número en el mismo correo.",
+    "Cuéntame qué necesitas, en qué ciudad estás y para cuándo, y te respondo con una propuesta.",
+  "services.subject": "Consulta por un servicio",
   "services.ctaButton": "Escríbeme",
 
   "about.title": "Sobre mí",
@@ -57,9 +64,12 @@ const es = {
   "about.p2":
     "En mi práctica en el Juzgado de Familia de Osorno **desarrollé, junto a un compañero, un gestor de inventario web** que el tribunal usa hoy y un transcriptor con IA que corre sin conexión, para que el audio de las causas nunca salga del computador. Mi proyecto de título, **PICIR**, analiza y protege redes internas.",
   "about.p3":
-    "Antes de programar ya trabajaba con audio: edité y mastericé para Radio La Mega y luego me encargué de la **producción técnica y las transmisiones en vivo** del Rodeo Río Rahue. En 2025, como presidente del TRICEL de mi carrera, conduje el proceso que permitió **constituir su Centro de Estudiantes**.",
+    "En **gestión de TI**, hoy dirijo el producto y el proceso de desarrollo de Pide Sano. Antes coordiné la logística de las Olimpiadas de Química en tres regiones y capacité a funcionarios del juzgado.",
+  "about.p4":
+    "Antes de programar ya trabajaba con audio: edité y mastericé para Radio La Mega y luego me encargué de la **producción técnica y las transmisiones en vivo** del Rodeo Río Rahue. En 2025 presidí el TRICEL de mi carrera, el tribunal estudiantil que organiza la elección de la directiva, y conduje el proceso que permitió **constituir su Centro de Estudiantes**.",
 
   "education.title": "Formación",
+  "education.languages": "Idiomas",
   "education.certifications": "Certificaciones",
   "education.thesisLink": "Ver PICIR en proyectos",
 
@@ -98,6 +108,7 @@ const en: Record<UIKey, string> = {
   "nav.services": "Services",
   "nav.about": "About",
   "nav.contact": "Contact",
+  "nav.skip": "Skip to content",
 
   "lang.switch": "View in Spanish",
 
@@ -113,14 +124,16 @@ const en: Record<UIKey, string> = {
   "hero.from": "from Osorno, Chile",
   "hero.summary":
     "I build full-stack software, desktop apps with local AI and **cybersecurity** tools.",
-  "hero.seeking": "Looking for roles in software development, IT management or cybersecurity.",
+  "hero.seeking": 
+    "Looking for a full-time role in software development, IT management or cybersecurity, remote or on-site. I live in Osorno and can relocate to Santiago or another city.",
   "hero.linksLabel": "Social links and contact",
   "hero.contact": "Contact me",
+  "hero.servicesQuestion": "Need IT services?",
+  "hero.servicesLink": "See services",
   "cv.label": "Résumé",
   "cv.href": "/CV-Diego-Molina-EN.pdf",
 
   "experience.title": "Work experience",
-  "experience.learnMore": "Learn more about",
 
   "projects.title": "Projects",
   "projects.code": "Code",
@@ -130,8 +143,12 @@ const en: Record<UIKey, string> = {
   "projects.readLess": "Read less",
 
   "services.title": "Services",
+  "services.intro":
+    "Freelance work for your home, office or business, in Osorno or remotely.",
+  "services.proof": "Examples:",
   "services.cta":
-    "Need one of these services? Email me and I'll reply with a proposal. If you'd rather talk on the phone, ask for my number in the same email.",
+    "Tell me what you need, which city you're in and by when, and I'll reply with a proposal.",
+  "services.subject": "Service inquiry",
   "services.ctaButton": "Email me",
 
   "about.title": "About me",
@@ -141,9 +158,12 @@ const en: Record<UIKey, string> = {
   "about.p2":
     "During my internship at the Family Court of Osorno I worked with a teammate to **build a web inventory manager** the court uses today and an AI transcriber that runs offline, so case audio never leaves the computer. My thesis project, **PICIR**, analyzes and protects internal networks.",
   "about.p3":
-    "Before programming I already worked with audio: I edited and mastered for Radio La Mega and later ran the **technical production and live streams** for Rodeo Río Rahue. In 2025, as president of my program's TRICEL, I led the process that **established its Student Council**.",
+    "In **IT management**, I currently lead the product and the development process at Pide Sano. Before that I coordinated the logistics of the Chemistry Olympiad across three regions and trained staff at the court.",
+  "about.p4":
+    "Before programming I already worked with audio: I edited and mastered for Radio La Mega and later ran the **technical production and live streams** for Rodeo Río Rahue. In 2025 I chaired my program's TRICEL, the student electoral board that runs the election of its leadership, and led the process that **established its Student Council**.",
 
   "education.title": "Education",
+  "education.languages": "Languages",
   "education.certifications": "Certifications",
   "education.thesisLink": "See PICIR in projects",
 

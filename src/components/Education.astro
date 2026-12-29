@@ -2,7 +2,7 @@
 import LinkInline from "@/components/LinkInline.astro"
 import ArrowRight from "@/components/icons/ArrowRight.astro"
 import ExternalLink from "@/components/icons/ExternalLink.astro"
-import { certifications, degree } from "@/data/education"
+import { certifications, degree, languageSkills } from "@/data/education"
 import { getLang, useTranslations } from "@/i18n/utils"
 
 const lang = getLang(Astro.currentLocale)
@@ -25,12 +25,16 @@ const t = useTranslations(lang)
     </div>
     <div class="flex flex-col gap-2 text-gray-700 dark:text-gray-300 md:col-span-3">
       <p class="text-pretty">{degree.description[lang]}</p>
-      <LinkInline href="#proyectos">
+      <LinkInline href="#picir">
         {t("education.thesisLink")}
         <ArrowRight class="size-5" aria-hidden="true" />
       </LinkInline>
     </div>
   </div>
+
+  <p class="mt-6 text-gray-700 dark:text-gray-300 text-pretty">
+    <span class="font-semibold text-gray-800 dark:text-gray-100">{t("education.languages")}:</span>{` ${languageSkills[lang]}`}
+  </p>
 
   <h4 class="mt-10 text-lg font-bold text-gray-800 dark:text-gray-100">
     {t("education.certifications")}

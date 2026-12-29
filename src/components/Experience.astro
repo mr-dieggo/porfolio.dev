@@ -1,6 +1,6 @@
 ---
 import ExperienceItem from "./ExperienceItem.astro"
-import { experience } from "@/data/experience"
+import { experience, type ExperienceEntry } from "@/data/experience"
 import { getLang, useTranslations } from "@/i18n/utils"
 
 const lang = getLang(Astro.currentLocale)
@@ -9,15 +9,15 @@ const t = useTranslations(lang)
 
 <ol class="relative mt-16" aria-label={t("experience.title")}>
   {
-    experience.map((exp, i) => (
-      <li class="anim-fade-in" style={`animation-delay: ${i * 150}ms`}>
+    (experience as ExperienceEntry[]).map((exp, i) => (
+      <li id={exp.id} class="anim-fade-in scroll-mt-24" style={`animation-delay: ${i * 150}ms`}>
         <ExperienceItem
           date={exp.date[lang]}
           title={exp.title[lang]}
           company={exp.company[lang]}
           description={exp.description[lang]}
-          link={"link" in exp ? exp.link : undefined}
-          current={"current" in exp ? exp.current : false}
+          link={exp.link && { label: exp.link.label[lang], href: exp.link.href }}
+          current={exp.current}
         />
       </li>
     ))

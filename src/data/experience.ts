@@ -1,11 +1,13 @@
 import type { Localized } from "@/i18n/types"
 
 export interface ExperienceEntry {
+  /** Anchor, for links from other sections */
+  id?: string
   date: Localized
   title: Localized
   company: Localized
   description: Localized
-  link?: string
+  link?: { label: Localized; href: string }
   current?: boolean
 }
 
@@ -15,8 +17,8 @@ export const experience = [
     title: { es: "Cofundador y desarrollador", en: "Co-founder and developer" },
     company: { es: "Pide Sano SpA", en: "Pide Sano SpA" },
     description: {
-      es: "Cofundé la empresa junto a un socio y dirijo el producto y su desarrollo: la API, tres apps, tres aplicaciones web y la infraestructura como código. Trabajo con agentes de IA bajo un proceso propio, con decisiones documentadas, revisión de cada cambio y pruebas automatizadas. Está en desarrollo, con un piloto previsto en Osorno.",
-      en: "I co-founded the company with a partner and lead the product and its development: the API, three apps, three web applications and the infrastructure as code. I work with AI agents under a process of my own, with documented decisions, review of every change and automated tests. It's in development, with a pilot planned in Osorno.",
+      es: "Cofundé la empresa junto a un socio y dirijo el producto y su desarrollo. Trabajo con agentes de IA bajo un proceso propio: decisiones documentadas, revisión de cada cambio y pruebas automatizadas. La plataforma está en desarrollo.",
+      en: "I co-founded the company with a partner and lead the product and its development. I work with AI agents under a process of my own: documented decisions, review of every change and automated tests. The platform is in development.",
     },
     current: true,
   },
@@ -31,7 +33,10 @@ export const experience = [
       es: "Producción técnica de los eventos de principio a fin: sonido en recintos abiertos, transmisión en vivo por YouTube, registro con dron y cámara, y piezas promocionales para redes sociales.",
       en: "End-to-end technical production of the events: sound at outdoor venues, YouTube live streaming, drone and camera recording, and promotional pieces for social media.",
     },
-    link: "https://www.youtube.com/@RodeoRioRahue",
+    link: {
+      label: { es: "Ver transmisiones en YouTube", en: "Watch the live streams on YouTube" },
+      href: "https://www.youtube.com/@RodeoRioRahue",
+    },
   },
   {
     date: { es: "Mayo 2024 - Noviembre 2025", en: "May 2024 - November 2025" },
@@ -41,11 +46,12 @@ export const experience = [
     },
     company: { es: "Universidad de Los Lagos", en: "Universidad de Los Lagos" },
     description: {
-      es: "Logística del evento en Los Lagos, Los Ríos y Aysén, junto a la UMCE y los establecimientos participantes. Diseñé la base de datos de inscripciones, asistencia y resultados que unificó las sedes en un solo reporte.",
-      en: "Event logistics in the Los Lagos, Los Ríos and Aysén regions, with UMCE and the participating schools. I designed the registration, attendance and results database that unified every venue into a single report.",
+      es: "Coordiné la logística del evento en Los Lagos, Los Ríos y Aysén, junto a la UMCE y los establecimientos participantes. Diseñé la base de datos de inscripciones, asistencia y resultados que unificó las sedes en un solo reporte.",
+      en: "I coordinated the event logistics in the Los Lagos, Los Ríos and Aysén regions, with UMCE and the participating schools. I designed the registration, attendance and results database that unified every venue into a single report.",
     },
   },
   {
+    id: "practica-juzgado",
     date: { es: "Enero 2025 - Marzo 2025", en: "January 2025 - March 2025" },
     title: {
       es: "Práctica profesional: soporte técnico de TI",
