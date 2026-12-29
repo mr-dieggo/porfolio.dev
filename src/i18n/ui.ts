@@ -29,7 +29,7 @@ const es = {
   "hero.from": "de Osorno, Chile",
   "hero.summary":
     "Desarrollo software full-stack, aplicaciones de escritorio con IA local y herramientas de **ciberseguridad**.",
-  "hero.seeking": "Busco roles en gestión de TI, desarrollo de software o ciberseguridad.",
+  "hero.seeking": "Busco roles en desarrollo de software, gestión de TI o ciberseguridad.",
   "hero.linksLabel": "Redes sociales y contacto",
   "hero.contact": "Contáctame",
   "cv.label": "Currículum",
@@ -55,7 +55,7 @@ const es = {
   "about.p1":
     "Me llamo Diego Gabriel Molina Rodríguez, de ahí el **mr-dieggo** que vas a ver en mis redes. Soy **Ingeniero Civil en Informática** de la Universidad de Los Lagos y me muevo entre el desarrollo de software, la infraestructura de TI y la ciberseguridad.",
   "about.p2":
-    "En mi práctica en el Juzgado de Familia de Osorno **puse en producción un gestor de inventario web** y, en equipo, un transcriptor con IA que corre sin conexión, para que el audio de las causas nunca salga del computador. Mi proyecto de título, **PICIR**, analiza y protege redes internas.",
+    "En mi práctica en el Juzgado de Familia de Osorno **desarrollé, junto a un compañero, un gestor de inventario web** que el tribunal usa hoy y un transcriptor con IA que corre sin conexión, para que el audio de las causas nunca salga del computador. Mi proyecto de título, **PICIR**, analiza y protege redes internas.",
   "about.p3":
     "Antes de programar ya trabajaba con audio: edité y mastericé para Radio La Mega y luego me encargué de la **producción técnica y las transmisiones en vivo** del Rodeo Río Rahue. En 2025, como presidente del TRICEL de mi carrera, conduje el proceso que permitió **constituir su Centro de Estudiantes**.",
 
@@ -113,7 +113,7 @@ const en: Record<UIKey, string> = {
   "hero.from": "from Osorno, Chile",
   "hero.summary":
     "I build full-stack software, desktop apps with local AI and **cybersecurity** tools.",
-  "hero.seeking": "Looking for roles in IT management, software development or cybersecurity.",
+  "hero.seeking": "Looking for roles in software development, IT management or cybersecurity.",
   "hero.linksLabel": "Social links and contact",
   "hero.contact": "Contact me",
   "cv.label": "Résumé",
@@ -139,7 +139,7 @@ const en: Record<UIKey, string> = {
   "about.p1":
     "My name is Diego Gabriel Molina Rodríguez, hence the **mr-dieggo** you'll see on my profiles. I'm a **Computer Engineer** from Universidad de Los Lagos, and I work across software development, IT infrastructure and cybersecurity.",
   "about.p2":
-    "During my internship at the Family Court of Osorno I **deployed a web inventory manager to production** and, as part of a team, built an AI transcriber that runs offline, so case audio never leaves the computer. My thesis project, **PICIR**, analyzes and protects internal networks.",
+    "During my internship at the Family Court of Osorno I worked with a teammate to **build a web inventory manager** the court uses today and an AI transcriber that runs offline, so case audio never leaves the computer. My thesis project, **PICIR**, analyzes and protects internal networks.",
   "about.p3":
     "Before programming I already worked with audio: I edited and mastered for Radio La Mega and later ran the **technical production and live streams** for Rodeo Río Rahue. In 2025, as president of my program's TRICEL, I led the process that **established its Student Council**.",
 

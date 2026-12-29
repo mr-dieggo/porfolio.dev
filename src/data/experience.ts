@@ -15,8 +15,8 @@ export const experience = [
     title: { es: "Cofundador y desarrollador", en: "Co-founder and developer" },
     company: { es: "Pide Sano SpA", en: "Pide Sano SpA" },
     description: {
-      es: "Cofundé la empresa junto a un socio y desarrollo la plataforma completa: la API, las apps, la consola de operaciones, el sitio web público y la infraestructura. La sociedad se constituyó en septiembre de 2026 y preparamos el lanzamiento en Osorno.",
-      en: "I co-founded the company with a partner and build the whole platform: the API, the apps, the operations console, the public website and the infrastructure. The company was incorporated in September 2026 and we're preparing the launch in Osorno.",
+      es: "Cofundé la empresa junto a un socio y dirijo el producto y su desarrollo: la API, tres apps, tres aplicaciones web y la infraestructura como código. Trabajo con agentes de IA bajo un proceso propio, con decisiones documentadas, revisión de cada cambio y pruebas automatizadas. Está en desarrollo, con un piloto previsto en Osorno.",
+      en: "I co-founded the company with a partner and lead the product and its development: the API, three apps, three web applications and the infrastructure as code. I work with AI agents under a process of my own, with documented decisions, review of every change and automated tests. It's in development, with a pilot planned in Osorno.",
     },
     current: true,
   },
@@ -56,13 +56,16 @@ export const experience = [
       en: "Judiciary of Chile: Family Court of Osorno",
     },
     description: {
-      es: "Puse en producción un gestor de inventario web y, en equipo, un transcriptor de audio y video con IA que corre en el propio equipo, sin enviar el audio de las causas a servicios externos. También di soporte de primera línea y capacité a funcionarios.",
-      en: "I deployed a web inventory manager to production and, as part of a team, an AI audio and video transcriber that runs on the machine itself, without sending case audio to external services. I also provided first-line support and trained staff.",
+      es: "Desarrollé, junto a un compañero, un gestor de inventario web que quedó en operación, con la base de datos a mi cargo, y un transcriptor de audio y video con IA que corre en el propio computador, sin enviar el audio de las causas a servicios externos. También di soporte a impresoras, cámaras y audio de las audiencias, y capacité a funcionarios.",
+      en: "With a teammate, I built a web inventory manager that went into operation, with the database under my charge, and an AI audio and video transcriber that runs on the computer itself, without sending case audio to external services. I also supported printers, cameras and hearing-room audio, and trained staff.",
     },
   },
   {
     date: { es: "Abril 2024 - Agosto 2024", en: "April 2024 - August 2024" },
-    title: { es: "Técnico de soporte de TI", en: "IT support technician" },
+    title: {
+      es: "Práctica intermedia: soporte técnico de TI",
+      en: "Intermediate internship: IT support",
+    },
     company: { es: "Universidad de Los Lagos", en: "Universidad de Los Lagos" },
     description: {
       es: "Configuré los laboratorios con Linux Mint y Raspberry Pi para hardware de gama baja, además de respaldos, mantención de salas y operación de impresoras 3D.",
