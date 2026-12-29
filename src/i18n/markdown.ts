@@ -75,7 +75,7 @@ export function homeMarkdown(lang: Lang): string {
   out.push(`### ${t["education.title"]}`, "")
   out.push(`**${degree.title[lang]}** — ${degree.institution}, ${degree.place} (${degree.date}). ${degree.description[lang]}`, "")
   out.push(`${t["education.certifications"]}:`, "")
-  for (const cert of certifications) out.push(`- ${cert.name} — ${cert.issuer}, ${cert.date[lang]}`)
+  for (const cert of certifications) out.push(`- [${cert.name}](${cert.url}) — ${cert.issuer}, ${cert.date[lang]}`)
   out.push("")
 
   out.push(`## ${t["contact.title"]}`, "")
