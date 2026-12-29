@@ -1,14 +1,14 @@
 // Plain-text versions of the site for language models (llms.txt and /index.md),
 // built from the same data as the HTML pages so they never drift apart.
-import { certifications, degree } from "@/data/education"
+import { EMAIL } from "@/data/contact"
+import { certifications, degree, languageSkills } from "@/data/education"
 import { experience, type ExperienceEntry } from "@/data/experience"
 import { projects, tagNames, type ProjectEntry } from "@/data/projects"
-import { services } from "@/data/services"
+import { services, type ServiceEntry } from "@/data/services"
 import { ui, type Lang } from "./ui"
 import { plain } from "./utils"
 
 const SITE = "https://mrdieggo.dev"
-const EMAIL = "mrx.dieggo@gmail.com"
 const GITHUB = "https://github.com/mr-dieggo"
 const LINKEDIN = "https://linkedin.com/in/diego-molinar"
 
@@ -17,6 +17,7 @@ const absolute = (path: string) => (path.startsWith("http") ? path : `${SITE}${p
 
 const PROJECT_LIST = projects as ProjectEntry[]
 const EXPERIENCE_LIST = experience as ExperienceEntry[]
+const SERVICE_LIST = services as ServiceEntry[]
 
 const projectLinks = (project: ProjectEntry, lang: Lang) => {
   const t = ui[lang]
@@ -42,7 +43,7 @@ export function homeMarkdown(lang: Lang): string {
     out.push(`### ${job.title[lang]} — ${job.company[lang]}`, "")
     out.push(`${job.date[lang]}`, "")
     out.push(job.description[lang], "")
-    if (job.link) out.push(`${t["experience.learnMore"]} ${job.company[lang]}: ${job.link}`, "")
+    if (job.link) out.push(`[${job.link.label[lang]}](${job.link.href})`, "")
   }
 
   out.push(`## ${t["projects.title"]}`, "")
@@ -61,21 +62,29 @@ export function homeMarkdown(lang: Lang): string {
   out.push("")
 
   out.push(`## ${t["services.title"]}`, "")
-  for (const service of services) {
+  out.push(t["services.intro"], "")
+  for (const service of SERVICE_LIST) {
     out.push(`### ${service.title[lang]}`, "")
     out.push(service.description[lang], "")
     for (const item of service.items[lang]) out.push(`- ${item}`)
     out.push("")
+    out.push(
+      `${t["services.proof"]} ` + service.proof
+        .map(({ label, href }) => `[${label[lang]}](${href.startsWith("#") ? home(lang) + href : href})`)
+        .join(" · "),
+      "",
+    )
   }
   out.push(t["services.cta"], "")
 
   out.push(`## ${t["about.title"]}`, "")
-  for (const key of ["about.p1", "about.p2", "about.p3"] as const) out.push(plain(t[key]), "")
+  for (const key of ["about.p1", "about.p2", "about.p3", "about.p4"] as const) out.push(plain(t[key]), "")
 
   out.push(`### ${t["education.title"]}`, "")
   out.push(`**${degree.title[lang]}** — ${degree.institution}, ${degree.place} (${degree.date}). ${degree.description[lang]}`, "")
+  out.push(`${t["education.languages"]}: ${languageSkills[lang]}`, "")
   out.push(`${t["education.certifications"]}:`, "")
-  for (const cert of certifications) out.push(`- ${cert.name} — ${cert.issuer}, ${cert.date[lang]}`)
+  for (const cert of certifications) out.push(`- [${cert.name}](${cert.url}) — ${cert.issuer}, ${cert.date[lang]}`)
   out.push("")
 
   out.push(`## ${t["contact.title"]}`, "")
@@ -91,14 +100,14 @@ export function homeMarkdown(lang: Lang): string {
 
 export function llmsTxt(): string {
   const en = ui.en
-  const link = (p: ProjectEntry) => p.github ?? p.link ?? `${home("en")}#proyectos`
+  const link = (p: ProjectEntry) => p.github ?? p.link ?? `${home("en")}#${p.id}`
   const featured = PROJECT_LIST.filter((p) => !p.experiment)
   const experiments = PROJECT_LIST.filter((p) => p.experiment)
 
   return [
     "# Diego Molina",
     "",
-    `> ${en["hero.role"]} (Ingeniero Civil en Informática, Universidad de Los Lagos, 2025) ${en["hero.from"]}. Full-stack developer, co-founder of Pide Sano SpA, with experience in IT support and cybersecurity. ${en["hero.seeking"]} Also offers IT services in Osorno and remotely.`,
+    `> ${en["hero.role"]} (Ingeniero Civil en Informática, Universidad de Los Lagos, 2025) ${en["hero.from"]}. Full-stack developer, co-founder of Pide Sano SpA, with experience in IT support and cybersecurity. Available for full-time roles in software development, IT management or cybersecurity, remote or on-site; lives in Osorno and can relocate. Also offers IT services in Osorno and remotely.`,
     "",
     `The site is bilingual: Spanish at ${home("es")} and English at ${home("en")}. Contact is by email only (${EMAIL}); the phone number is shared by email on request.`,
     "",

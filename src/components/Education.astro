@@ -1,7 +1,8 @@
 ---
 import LinkInline from "@/components/LinkInline.astro"
 import ArrowRight from "@/components/icons/ArrowRight.astro"
-import { certifications, degree } from "@/data/education"
+import ExternalLink from "@/components/icons/ExternalLink.astro"
+import { certifications, degree, languageSkills } from "@/data/education"
 import { getLang, useTranslations } from "@/i18n/utils"
 
 const lang = getLang(Astro.currentLocale)
@@ -24,12 +25,16 @@ const t = useTranslations(lang)
     </div>
     <div class="flex flex-col gap-2 text-gray-700 dark:text-gray-300 md:col-span-3">
       <p class="text-pretty">{degree.description[lang]}</p>
-      <LinkInline href="#proyectos">
+      <LinkInline href="#picir">
         {t("education.thesisLink")}
         <ArrowRight class="size-5" aria-hidden="true" />
       </LinkInline>
     </div>
   </div>
+
+  <p class="mt-6 text-gray-700 dark:text-gray-300 text-pretty">
+    <span class="font-semibold text-gray-800 dark:text-gray-100">{t("education.languages")}:</span>{` ${languageSkills[lang]}`}
+  </p>
 
   <h4 class="mt-10 text-lg font-bold text-gray-800 dark:text-gray-100">
     {t("education.certifications")}
@@ -38,7 +43,15 @@ const t = useTranslations(lang)
     {
       certifications.map((cert) => (
         <li class="flex flex-col gap-1 py-3 md:flex-row md:items-baseline md:justify-between md:gap-6">
-          <span class="font-semibold text-gray-800 dark:text-gray-100 text-pretty">{cert.name}</span>
+          <a
+            href={cert.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 py-0.5 font-semibold text-gray-800 dark:text-gray-100 underline decoration-amber-700/40 dark:decoration-yellow-400/40 underline-offset-4 hover:text-amber-700 dark:hover:text-yellow-300 hover:decoration-current rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 dark:focus-visible:ring-yellow-500"
+          >
+            <span class="text-pretty">{cert.name}</span>
+            <ExternalLink class="size-4 shrink-0" aria-hidden="true" />
+          </a>
           <span class="shrink-0 text-sm text-gray-600 dark:text-gray-400">
             {cert.issuer} · <time datetime={cert.dateTime}>{cert.date[lang]}</time>
           </span>

@@ -2,12 +2,11 @@
 import SocialPill from "@/components/SocialPill.astro"
 import DownloadIcon from "@/components/icons/Download.astro"
 import LinkedInIcon from "@/components/icons/LinkedIn.astro"
+import { EMAIL } from "@/data/contact"
 import { getLang, useTranslations } from "@/i18n/utils"
 
 const lang = getLang(Astro.currentLocale)
 const t = useTranslations(lang)
-
-const email = "mrx.dieggo@gmail.com"
 ---
 
 <div class="max-w-xl text-gray-700 dark:text-gray-300">
@@ -18,25 +17,25 @@ const email = "mrx.dieggo@gmail.com"
   <div class="flex flex-wrap items-center gap-x-4 gap-y-3 mt-6">
     <a
       id="contact-email"
-      href={`mailto:${email}`}
-      class="font-mono text-lg sm:text-xl text-gray-900 dark:text-white underline underline-offset-4 decoration-amber-700/40 hover:decoration-amber-700 dark:decoration-yellow-400/40 dark:hover:decoration-yellow-400 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500"
+      href={`mailto:${EMAIL}`}
+      class="font-semibold text-lg sm:text-xl text-gray-900 dark:text-white underline underline-offset-4 decoration-amber-700/40 hover:decoration-amber-700 dark:decoration-yellow-400/40 dark:hover:decoration-yellow-400 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 dark:focus-visible:ring-yellow-500"
     >
-      {email}
+      {EMAIL}
     </a>
     <button
       type="button"
       id="copy-email"
-      data-email={email}
+      data-email={EMAIL}
       data-copied={t("contact.copied")}
       data-copy-failed={t("contact.copyFailed")}
-      class="inline-flex items-center px-3 py-1 text-sm transition border rounded-full text-gray-800 bg-gray-100 border-gray-300 hover:bg-gray-900 hover:border-gray-700 hover:text-white dark:bg-gray-800 dark:border-gray-600 dark:text-white dark:hover:bg-gray-100 dark:hover:border-gray-300 dark:hover:text-black focus:outline-none focus-visible:ring focus-visible:ring-yellow-500/80 focus-visible:ring-offset-2"
+      class="inline-flex items-center min-h-10 px-4 py-1 text-sm transition border rounded-full text-gray-800 bg-gray-100 border-gray-300 hover:bg-gray-900 hover:border-gray-700 hover:text-white dark:bg-gray-800 dark:border-gray-600 dark:text-white dark:hover:bg-gray-100 dark:hover:border-gray-300 dark:hover:text-black focus:outline-none focus-visible:ring focus-visible:ring-amber-700 dark:focus-visible:ring-yellow-500/80 focus-visible:ring-offset-2"
     >
       {t("contact.copy")}
     </button>
     <span
       id="copy-email-status"
       role="status"
-      class="text-sm text-emerald-700 dark:text-emerald-300"
+      class="text-sm text-emerald-700 dark:text-emerald-300 data-[failed]:text-amber-800 dark:data-[failed]:text-yellow-200"
     ></span>
   </div>
 
@@ -76,21 +75,26 @@ const email = "mrx.dieggo@gmail.com"
 
     button.addEventListener("click", async () => {
       const email = button.dataset.email ?? ""
+      window.clearTimeout(resetTimer)
       try {
         // writeText can stay pending if the browser withholds permission
         await Promise.race([
           navigator.clipboard.writeText(email),
           new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 2000)),
         ])
+        window.clearTimeout(resetTimer)
+        status.removeAttribute("data-failed")
         status.textContent = button.dataset.copied ?? ""
+        resetTimer = window.setTimeout(() => {
+          status.textContent = ""
+        }, 4000)
       } catch {
+        // Stays on screen: it tells the visitor what to do next
+        window.clearTimeout(resetTimer)
         selectEmail()
+        status.setAttribute("data-failed", "")
         status.textContent = button.dataset.copyFailed ?? ""
       }
-      window.clearTimeout(resetTimer)
-      resetTimer = window.setTimeout(() => {
-        status.textContent = ""
-      }, 4000)
     })
   })
 </script>

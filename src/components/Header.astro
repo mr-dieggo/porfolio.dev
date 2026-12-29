@@ -16,15 +16,20 @@ const navItems = sections.map(({ id, nav }) => ({
 ---
 
 <header
-  class="fixed top-0 z-10 flex items-center justify-center w-full mx-auto mt-4"
+  class="fixed top-0 z-10 flex items-center justify-center w-full px-2 mx-auto mt-4"
 >
   <nav
-    class="header-nav flex gap-x-0 min-[400px]:gap-x-0.5 sm:gap-x-1 px-1.5 sm:px-4 py-1.5 text-sm font-medium rounded-full text-gray-600 dark:text-gray-300 justify-center items-center border border-transparent"
+    class="header-nav flex min-w-0 max-w-full px-1.5 sm:px-4 py-1.5 text-sm font-medium rounded-full text-gray-600 dark:text-gray-300 justify-center items-center border border-transparent"
   >
+    <!-- On narrow phones the links scroll sideways, so all five stay reachable -->
+    <div
+      data-nav-scroller
+      class="nav-scroller flex min-w-0 overflow-x-auto rounded-full max-sm:pr-4 sm:gap-x-1"
+    >
     {
       navItems.map((link) => (
         <a
-          class={`nav-link relative whitespace-nowrap text-xs sm:text-sm block px-1 min-[400px]:px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-full transition-colors duration-200 hover:text-amber-700 dark:hover:text-yellow-400 ${link.label === "sobre-mi" ? "max-[469px]:hidden" : ""}`}
+          class={`nav-link relative whitespace-nowrap text-xs sm:text-sm block px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-full transition-colors duration-200 hover:text-amber-800 dark:hover:text-yellow-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-700 dark:focus-visible:ring-yellow-500 aria-[current=true]:font-semibold aria-[current=true]:text-amber-800 dark:aria-[current=true]:text-yellow-400 aria-[current=true]:bg-yellow-400/10`}
           data-section-link={link.label}
           href={link.url}
         >
@@ -32,7 +37,8 @@ const navItems = sections.map(({ id, nav }) => ({
         </a>
       ))
     }
-    <div class="flex items-center gap-0.5 min-[400px]:gap-1 ml-0.5 pl-1 min-[400px]:ml-1 min-[400px]:pl-1.5 sm:ml-2 sm:pl-2 border-l border-gray-300/30 dark:border-white/10">
+    </div>
+    <div class="flex shrink-0 items-center gap-0.5 min-[400px]:gap-1 ml-0.5 pl-1 min-[400px]:ml-1 min-[400px]:pl-1.5 sm:ml-2 sm:pl-2 border-l border-gray-300/30 dark:border-white/10">
       <LanguageSwitch />
       <ThemeToggle />
     </div>
@@ -40,9 +46,17 @@ const navItems = sections.map(({ id, nav }) => ({
 </header>
 
 <script>
+  // Aborted on each navigation, so listeners and observers never pile up
+  let navigation: AbortController | null = null
+
   document.addEventListener("astro:page-load", () => {
+    navigation?.abort()
+    navigation = new AbortController()
+    const { signal } = navigation
+
     const sections = document.querySelectorAll("section")
-    const navItems = document.querySelectorAll("header nav a[data-section-link]")
+    const navItems = document.querySelectorAll<HTMLElement>("header nav a[data-section-link]")
+    const scroller = document.querySelector<HTMLElement>("[data-nav-scroller]")
     const langSwitch = document.querySelector<HTMLAnchorElement>("[data-lang-switch]")
 
     const lastSection = sections[sections.length - 1]
@@ -54,13 +68,15 @@ const navItems = sections.map(({ id, nav }) => ({
         langSwitch.href = id ? `${base}#${id}` : base
       }
       navItems.forEach((item) => {
-        if (item.getAttribute("data-section-link") == id) {
-          item.classList.add("text-amber-700", "dark:text-yellow-400", "bg-yellow-400/10")
-          item.classList.remove("text-gray-600", "dark:text-gray-300")
-        } else {
-          item.classList.remove("text-amber-700", "dark:text-yellow-400", "bg-yellow-400/10")
-          item.classList.add("text-gray-600", "dark:text-gray-300")
+        if (item.dataset.sectionLink !== id) {
+          item.removeAttribute("aria-current")
+          return
         }
+        if (item.hasAttribute("aria-current")) return
+        item.setAttribute("aria-current", "true")
+        scroller?.scrollTo({
+          left: item.offsetLeft - scroller.offsetLeft - (scroller.clientWidth - item.offsetWidth) / 2,
+        })
       })
     }
 
@@ -90,13 +106,14 @@ const navItems = sections.map(({ id, nav }) => ({
     sections.forEach((section) => {
       observer.observe(section)
     })
+    signal.addEventListener("abort", () => observer.disconnect())
 
     window.addEventListener(
       "scroll",
       () => {
         if (isAtBottom() && lastSection) setActive(lastSection.id)
       },
-      { passive: true },
+      { passive: true, signal },
     )
 
     document.onvisibilitychange = () => {
@@ -119,11 +136,23 @@ const navItems = sections.map(({ id, nav }) => ({
   }
 
   .header-nav {
-    @apply dark:bg-gray-900/80 bg-white/60;
+    @apply dark:bg-gray-900/80 bg-white/95;
   }
 
-  .nav-link.text-amber-700 {
-    @apply font-semibold;
+  .nav-scroller {
+    scrollbar-width: none;
+  }
+
+  /* Fades the edge, a hint that there are more links to the right */
+  @media (max-width: 639px) {
+    .nav-scroller {
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.25rem), transparent);
+      mask-image: linear-gradient(to right, #000 calc(100% - 1.25rem), transparent);
+    }
+  }
+
+  .nav-scroller::-webkit-scrollbar {
+    display: none;
   }
 
   @keyframes nav-appear {

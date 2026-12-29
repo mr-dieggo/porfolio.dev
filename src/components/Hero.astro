@@ -4,6 +4,7 @@ import DownloadIcon from "@/components/icons/Download.astro"
 import GitHubIcon from "@/components/icons/GitHub.astro"
 import LinkedInIcon from "@/components/icons/LinkedIn.astro"
 import MailIcon from "@/components/icons/Mail.astro"
+import LinkInline from "@/components/LinkInline.astro"
 import FlagChile from "@/components/icons/FlagChile.astro"
 import SocialPill from "@/components/SocialPill.astro"
 import { getLang, rich, useTranslations } from "@/i18n/utils"
@@ -71,4 +72,12 @@ const t = useTranslations(lang)
       {t("cv.label")}
     </SocialPill>
   </nav>
+
+  <p
+    data-hero-services
+    class="anim-fade-in anim-delay-3 mt-5 flex flex-wrap items-center gap-x-2 text-gray-600 dark:text-gray-400"
+  >
+    {t("hero.servicesQuestion")}
+    <LinkInline href="#servicios" class="py-1">{t("hero.servicesLink")}</LinkInline>
+  </p>
 </div>

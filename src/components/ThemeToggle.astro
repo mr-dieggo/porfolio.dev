@@ -2,6 +2,7 @@
 import SunIcon from "./icons/Sun.astro"
 import MoonIcon from "./icons/Moon.astro"
 import SystemIcon from "./icons/System.astro"
+import CheckIcon from "./icons/Check.astro"
 import { getLang, useTranslations } from "@/i18n/utils"
 
 const lang = getLang(Astro.currentLocale)
@@ -21,7 +22,7 @@ const THEMES = [
     type="button"
     aria-expanded="false"
     aria-controls="themes-menu"
-    class="appearance-none border-none flex p-1.5 -m-1.5 rounded-full hover:scale-125 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500"
+    class="appearance-none border-none flex p-1.5 -m-1.5 rounded-full hover:scale-125 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 dark:focus-visible:ring-yellow-500"
   >
     <span class="sr-only">{t("theme.choose")}</span>
     <SunIcon id="light" class="theme-toggle-icon size-5 transition-all" />
@@ -47,9 +48,10 @@ const THEMES = [
               type="button"
               data-theme={value}
               aria-pressed="false"
-              class="themes-menu-option w-full text-left px-2 py-1.5 rounded-sm hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 aria-pressed:font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500"
+              class="themes-menu-option group flex w-full items-center justify-between gap-3 text-left px-2 py-1.5 rounded-sm hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 aria-pressed:font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 dark:focus-visible:ring-yellow-500"
             >
               {label}
+              <CheckIcon class="invisible size-4 shrink-0 group-aria-pressed:visible" aria-hidden="true" />
             </button>
           </li>
         ))
@@ -81,20 +83,22 @@ const THEMES = [
   type ThemePreference = "dark" | "light" | "system"
 
   const DARK: ThemePreference = "dark"
-  const LIGHT: ThemePreference = "light"
   const SYSTEM: ThemePreference = "system"
   const THEME_STORAGE_KEY = "theme"
+
+  // Used when the browser blocks storage: the choice lasts until the next full page load
+  let sessionTheme: ThemePreference = SYSTEM
 
   let remove: (() => void) | null = null
   const matchMedia = window.matchMedia("(prefers-color-scheme: dark)")
   const themesMenu = document.getElementById("themes-menu") as HTMLDivElement
 
   const getThemePreference = (): ThemePreference => {
-    if (typeof localStorage !== "undefined") {
-      return (localStorage.getItem(THEME_STORAGE_KEY) as ThemePreference) ?? SYSTEM
+    try {
+      return (localStorage.getItem(THEME_STORAGE_KEY) as ThemePreference) ?? sessionTheme
+    } catch {
+      return sessionTheme
     }
-
-    return matchMedia.matches ? DARK : LIGHT
   }
 
   const updateIcon = (themePreference: ThemePreference): void => {
@@ -147,6 +151,14 @@ const THEMES = [
       }
     }, { signal })
 
+    // Tabbing past the last option closes the menu
+    themesMenu.addEventListener("focusout", (e) => {
+      const next = e.relatedTarget as Node | null
+      if (next && !themesMenu.contains(next) && next !== document.getElementById("theme-toggle-btn")) {
+        setMenuOpen(false)
+      }
+    }, { signal })
+
     document.getElementById("theme-toggle-btn")?.addEventListener("click", (e) => {
       e.stopPropagation()
       setMenuOpen(!themesMenu.classList.contains("open"))
@@ -155,7 +167,10 @@ const THEMES = [
     document.querySelectorAll<HTMLButtonElement>(".themes-menu-option").forEach((element) => {
       element.addEventListener("click", () => {
         const theme = element.dataset.theme as ThemePreference
-        localStorage.setItem(THEME_STORAGE_KEY, theme)
+        sessionTheme = theme
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, theme)
+        } catch {}
         updateTheme()
         // The menu closes on this click; keep keyboard focus on the toggle
         document.getElementById("theme-toggle-btn")?.focus()
@@ -168,6 +183,5 @@ const THEMES = [
   document.addEventListener('astro:after-swap', () => {
     updateTheme();
     attachListeners();
-    window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
   })
 </script>
