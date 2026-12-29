@@ -30,8 +30,9 @@ export default defineConfig({
   vite: {
     build: {
       // Without explicit targets, Lightning CSS folds animation-timeline into the
-      // animation shorthand, which browsers reject, and the scroll effects are lost
-      cssTarget: ["chrome111", "edge111", "firefox114", "safari16.4"],
+      // animation shorthand, which browsers reject, and the scroll effects are lost.
+      // Safari 15 also keeps min-width media queries (range syntax needs 16.4)
+      cssTarget: ["chrome111", "edge111", "firefox114", "safari15"],
     },
   },
   i18n: {
