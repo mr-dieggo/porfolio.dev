@@ -10,7 +10,7 @@ const t = useTranslations(lang)
 <ol class="relative mt-16" aria-label={t("experience.title")}>
   {
     (experience as ExperienceEntry[]).map((exp, i) => (
-      <li id={exp.id} class="anim-fade-in scroll-mt-24" style={`animation-delay: ${i * 150}ms`}>
+      <li id={exp.id} class="group anim-fade-in scroll-mt-24" style={`animation-delay: ${i * 150}ms`}>
         <ExperienceItem
           date={exp.date[lang]}
           title={exp.title[lang]}

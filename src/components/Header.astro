@@ -24,7 +24,7 @@ const navItems = sections.map(({ id, nav }) => ({
     <!-- On narrow phones the links scroll sideways, so all five stay reachable -->
     <div
       data-nav-scroller
-      class="nav-scroller flex min-w-0 overflow-x-auto rounded-full sm:gap-x-1"
+      class="nav-scroller flex min-w-0 overflow-x-auto rounded-full max-sm:pr-4 sm:gap-x-1"
     >
     {
       navItems.map((link) => (
@@ -141,6 +141,14 @@ const navItems = sections.map(({ id, nav }) => ({
 
   .nav-scroller {
     scrollbar-width: none;
+  }
+
+  /* Fades the edge, a hint that there are more links to the right */
+  @media (max-width: 639px) {
+    .nav-scroller {
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.25rem), transparent);
+      mask-image: linear-gradient(to right, #000 calc(100% - 1.25rem), transparent);
+    }
   }
 
   .nav-scroller::-webkit-scrollbar {

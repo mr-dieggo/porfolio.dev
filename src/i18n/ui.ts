@@ -51,7 +51,7 @@ const es = {
   "services.title": "Servicios",
   "services.intro":
     "Trabajos independientes para tu casa, oficina o negocio, en Osorno o a distancia.",
-  "services.proof": "Ejemplos:",
+  "services.proof": "Ver:",
   "services.cta":
     "Cuéntame qué necesitas, en qué ciudad estás y para cuándo, y te respondo con una propuesta.",
   "services.subject": "Consulta por un servicio",
@@ -145,7 +145,7 @@ const en: Record<UIKey, string> = {
   "services.title": "Services",
   "services.intro":
     "Freelance work for your home, office or business, in Osorno or remotely.",
-  "services.proof": "Examples:",
+  "services.proof": "See:",
   "services.cta":
     "Tell me what you need, which city you're in and by when, and I'll reply with a proposal.",
   "services.subject": "Service inquiry",

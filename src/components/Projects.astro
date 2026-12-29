@@ -114,14 +114,21 @@ const TAGS: Record<TagKey, { class: string; icon: any }> = {
   WHISPER: { class: NEUTRAL, icon: null },
 }
 
-const PROJECTS = (projects as ProjectEntry[]).map((project) => ({
-  ...project,
-  title: project.title[lang],
-  description: project.description[lang],
-  note: project.note?.[lang],
-  image: project.image?.[lang],
-  tags: project.tags.map((key) => ({ ...TAGS[key], name: tagNames[key] })),
-}))
+const PROJECTS = (projects as ProjectEntry[]).map((project) => {
+  // Titles read "Name - what it is"; the page shows the two parts on separate lines
+  const title = project.title[lang]
+  const [name, tagline] = title.split(" - ")
+  return {
+    ...project,
+    title,
+    name,
+    tagline,
+    description: project.description[lang],
+    note: project.note?.[lang],
+    image: project.image?.[lang],
+    tags: project.tags.map((key) => ({ ...TAGS[key], name: tagNames[key] })),
+  }
+})
 
 const FEATURED = PROJECTS.filter((project) => !project.experiment)
 const EXPERIMENTS = PROJECTS.filter((project) => project.experiment)
@@ -129,7 +136,7 @@ const EXPERIMENTS = PROJECTS.filter((project) => project.experiment)
 
 <div class="flex flex-col gap-y-12 md:gap-y-16">
   {
-    FEATURED.map(({ id, image, title, description, tags, link, github, note }, index) => (
+    FEATURED.map(({ id, image, title, name, tagline, description, tags, link, github, note }, index) => (
     <article id={id} class="scroll-mt-24 flex flex-col space-x-0 space-y-4 group md:flex-row md:space-x-10 md:space-y-0">
   <div class="w-full md:w-1/2">
     <div class="relative flex flex-col items-center col-span-6 row-span-5 gap-8 transition-all duration-500 ease-in-out transform shadow-xl overflow-clip rounded-xl sm:rounded-xl md:group-hover:-translate-y-1 md:group-hover:shadow-[0_20px_60px_-10px_rgba(251,191,36,0.2)] lg:border lg:border-gray-800 lg:hover:border-yellow-400/30 lg:hover:bg-gray-800/50">
@@ -148,7 +155,10 @@ const EXPERIMENTS = PROJECTS.filter((project) => project.experiment)
 
   <div class="w-full md:w-1/2 md:max-w-lg flex flex-col justify-center">
     <h3 class="text-balance text-xl md:text-2xl font-bold text-gray-800 dark:text-gray-100">
-      {title}
+      {name}
+      {tagline && (
+        <span class="mt-0.5 block text-base font-medium text-gray-600 dark:text-gray-300">{tagline}</span>
+      )}
     </h3>
     <p class="mt-2 text-xs font-medium text-gray-500 dark:text-gray-400 md:hidden">
       {tags.map((tag) => tag.name).join(" · ")}
@@ -186,17 +196,17 @@ const EXPERIMENTS = PROJECTS.filter((project) => project.experiment)
       {github && (
         <LinkButton href={github}>
           <GitHub class="size-5" />
-          <span>{t("projects.code")}<span class="sr-only">: {title}</span></span>
+          <span>{t("projects.code")}<span class="sr-only">: {name}</span></span>
         </LinkButton>
       )}
       {link && (
         <LinkButton href={link}>
           <ExternalLink class="size-4" />
-          <span>{t("projects.demo")}<span class="sr-only">: {title}</span></span>
+          <span>{t("projects.demo")}<span class="sr-only">: {name}</span></span>
         </LinkButton>
       )}
       {note && (
-        <span class="text-sm font-mono text-gray-500 dark:text-gray-400">{note}</span>
+        <span class="text-sm text-gray-600 dark:text-gray-400">{note}</span>
       )}
     </footer>
   </div>
@@ -210,10 +220,13 @@ const EXPERIMENTS = PROJECTS.filter((project) => project.experiment)
     <div class="mt-16">
       <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100">{t("projects.experiments")}</h3>
       <ul class="mt-2 divide-y divide-gray-200 dark:divide-white/10">
-        {EXPERIMENTS.map(({ id, title, description, tags, link, github }) => (
+        {EXPERIMENTS.map(({ id, name, tagline, description, tags, link, github }) => (
           <li id={id} class="scroll-mt-24 flex flex-col gap-3 py-5 md:flex-row md:items-center md:justify-between md:gap-8">
             <div class="max-w-lg">
-              <h4 class="font-semibold text-gray-800 dark:text-gray-100">{title}</h4>
+              <h4 class="font-semibold text-gray-800 dark:text-gray-100">
+                {name}
+                {tagline && <span class="block text-sm font-medium text-gray-600 dark:text-gray-300">{tagline}</span>}
+              </h4>
               <p class="mt-1 text-sm text-gray-700 dark:text-gray-400 text-pretty">{description}</p>
               <p class="mt-2 text-xs font-medium text-gray-500 dark:text-gray-400">
                 {tags.map((tag) => tag.name).join(" · ")}
@@ -223,13 +236,13 @@ const EXPERIMENTS = PROJECTS.filter((project) => project.experiment)
               {github && (
                 <LinkButton href={github}>
                   <GitHub class="size-5" />
-                  <span>{t("projects.code")}<span class="sr-only">: {title}</span></span>
+                  <span>{t("projects.code")}<span class="sr-only">: {name}</span></span>
                 </LinkButton>
               )}
               {link && (
                 <LinkButton href={link}>
                   <ExternalLink class="size-4" />
-                  <span>{t("projects.demo")}<span class="sr-only">: {title}</span></span>
+                  <span>{t("projects.demo")}<span class="sr-only">: {name}</span></span>
                 </LinkButton>
               )}
             </div>

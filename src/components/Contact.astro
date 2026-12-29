@@ -18,7 +18,7 @@ const t = useTranslations(lang)
     <a
       id="contact-email"
       href={`mailto:${EMAIL}`}
-      class="font-mono text-lg sm:text-xl text-gray-900 dark:text-white underline underline-offset-4 decoration-amber-700/40 hover:decoration-amber-700 dark:decoration-yellow-400/40 dark:hover:decoration-yellow-400 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 dark:focus-visible:ring-yellow-500"
+      class="font-semibold text-lg sm:text-xl text-gray-900 dark:text-white underline underline-offset-4 decoration-amber-700/40 hover:decoration-amber-700 dark:decoration-yellow-400/40 dark:hover:decoration-yellow-400 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 dark:focus-visible:ring-yellow-500"
     >
       {EMAIL}
     </a>
@@ -82,6 +82,7 @@ const t = useTranslations(lang)
           navigator.clipboard.writeText(email),
           new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 2000)),
         ])
+        window.clearTimeout(resetTimer)
         status.removeAttribute("data-failed")
         status.textContent = button.dataset.copied ?? ""
         resetTimer = window.setTimeout(() => {
@@ -89,6 +90,7 @@ const t = useTranslations(lang)
         }, 4000)
       } catch {
         // Stays on screen: it tells the visitor what to do next
+        window.clearTimeout(resetTimer)
         selectEmail()
         status.setAttribute("data-failed", "")
         status.textContent = button.dataset.copyFailed ?? ""

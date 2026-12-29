@@ -1,7 +1,7 @@
 ---
 import ExternalLink from "./icons/ExternalLink.astro"
 
-const { href, class: className = "text-lg" } = Astro.props
+const { href, class: className = "" } = Astro.props
 // Same rule as SocialPill: other sites open in a new tab, and the icon says so
 const external = /^https?:\/\//.test(String(href))
 ---

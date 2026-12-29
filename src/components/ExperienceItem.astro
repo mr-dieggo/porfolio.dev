@@ -14,14 +14,14 @@ const { title, company, description, link, date, current = false } = Astro.props
 ---
 
 <div
-  class="relative ml-10 md:mx-12 pb-10 md:pb-12 grid before:absolute before:left-[-35px] before:block before:h-full before:border-l-2 before:border-black/20 dark:before:border-white/15 before:content-[''] md:grid-cols-5 md:gap-10"
+  class="relative ml-10 md:mx-12 pb-10 md:pb-14 group-last:pb-0 grid before:absolute before:left-[-35px] before:block before:h-full before:border-l-2 before:border-black/20 dark:before:border-white/15 before:content-[''] md:grid-cols-5 md:gap-10"
 >
-  <div class="relative pb-3 md:pb-12 md:col-span-2">
+  <div class="relative pb-3 md:pb-0 md:col-span-2">
     <div class="sticky top-20">
-      <!-- Title row with dot: flex ensures perfect vertical centering -->
-      <div class="flex items-center">
+      <!-- The dot lines up with the first line of the title -->
+      <div class="flex items-start">
         <span
-          class="absolute -left-[42px] flex size-[14px] items-center justify-center"
+          class="absolute -left-[42px] mt-[7px] flex size-[14px] items-center justify-center"
           aria-hidden="true"
         >
           {current && (
@@ -37,7 +37,7 @@ const { title, company, description, link, date, current = false } = Astro.props
       <time class="p-0 m-0 text-sm text-gray-600 dark:text-white/80">{date}</time>
     </div>
   </div>
-  <div class="relative flex flex-col gap-2 pb-4 text-gray-600 dark:text-gray-300 md:col-span-3">
+  <div class="relative flex flex-col gap-2 text-gray-600 dark:text-gray-300 md:col-span-3">
     {description}
     {link && <LinkInline href={link.href}>{link.label}</LinkInline>}
   </div>
