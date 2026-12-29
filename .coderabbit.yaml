@@ -20,10 +20,11 @@ reviews:
       instructions: |
         Sitio estático bilingüe con Astro 4 y Tailwind 3. Español en `/` e
         inglés en `/en/`.
-        - Todo texto visible sale de `src/i18n/ui.ts` o `src/data/`, con sus
-          versiones `es` y `en`, y las dos dicen lo mismo. Los ids de sección
+        - El texto visible de las páginas sale de `src/i18n/ui.ts` o
+          `src/data/`, con sus versiones `es` y `en`, y las dos dicen lo mismo. Los ids de sección
           quedan en español en ambos idiomas.
-        - El teléfono no se publica: el contacto es solo por correo.
+        - El teléfono y la dirección no se publican (la ciudad sí): el contacto
+          es solo por correo.
     - path: "src/**/*.astro"
       instructions: |
         - El sitio usa ViewTransitions: los scripts deben seguir funcionando
@@ -37,5 +38,7 @@ reviews:
         idioma de la página. El tema se aplica antes del primer pintado.
     - path: "src/i18n/markdown.ts"
       instructions: |
-        Genera `/llms.txt`, `/index.md` y `/en.md`. Debe decir lo mismo que la
-        página HTML; el correo y los enlaces están repetidos en los componentes.
+        `/index.md` y `/en.md` dicen lo mismo que la página HTML. `/llms.txt` es
+        un resumen en inglés con texto propio, que no debe contradecirla. El
+        correo y los perfiles se repiten en los componentes y en el JSON-LD de
+        `Layout.astro`.
