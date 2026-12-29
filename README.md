@@ -33,15 +33,15 @@ Portafolio de **Diego Molina**, Ingeniero Civil en Informática de Osorno, Chile
 
 ## Tecnologías
 
-- [Astro 4](https://astro.build) (sitio estático, i18n nativo)
+- [Astro 7](https://astro.build) (sitio estático, i18n nativo)
 - [Tailwind CSS 3](https://tailwindcss.com)
 - TypeScript
-- [@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/) y astro-robots-txt
+- [@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/)
 - [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) (archivos estáticos, despliegue automático desde `main`)
 
 ## Desarrollo local
 
-Requiere Node.js 22 o superior y pnpm 10. La versión de pnpm está fijada en `package.json`; con [Corepack](https://nodejs.org/api/corepack.html) se usa sola.
+Requiere Node.js 22.23.4 o superior y pnpm 10. La versión de pnpm está fijada en `package.json`; con [Corepack](https://nodejs.org/api/corepack.html) se usa sola.
 
 ```bash
 pnpm install

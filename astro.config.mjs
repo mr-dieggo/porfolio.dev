@@ -1,7 +1,4 @@
 import { defineConfig } from 'astro/config'
-import tailwind from "@astrojs/tailwind"
-
-import robotsTxt from "astro-robots-txt"
 import sitemap from "@astrojs/sitemap"
 import { rename, rm } from "node:fs/promises"
 
@@ -20,16 +17,24 @@ const localized404 = {
 // https://astro.build/config
 export default defineConfig({
   integrations: [
-    tailwind(),
     sitemap({
       i18n: { defaultLocale: "es", locales: { es: "es", en: "en" } },
       // Only HTML pages; llms.txt and the Markdown copies are not pages
       filter: (page) => !/\.(md|txt)$/.test(page),
     }),
-    robotsTxt(),
     localized404,
   ],
   site: 'https://mrdieggo.dev/',
+  // Astro 7 defaults to JSX whitespace, which drops spaces between words and links
+  compressHTML: true,
+  vite: {
+    build: {
+      // Without explicit targets, Lightning CSS folds animation-timeline into the
+      // animation shorthand, which browsers reject, and the scroll effects are lost.
+      // Safari 15 also keeps min-width media queries (range syntax needs 16.4)
+      cssTarget: ["chrome111", "edge111", "firefox114", "safari15"],
+    },
+  },
   i18n: {
     defaultLocale: "es",
     locales: ["es", "en"],

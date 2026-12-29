@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mrdieggo.dev/sitemap-index.xml
