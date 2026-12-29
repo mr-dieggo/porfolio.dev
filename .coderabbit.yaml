@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: es
+tone_instructions: >-
+  Sé breve y directo. Comenta solo lo que cambia el resultado para quien visita
+  el sitio o lo que puede fallar; evita elogios y preferencias de estilo.
+
+reviews:
+  profile: chill
+  # Menos ruido en el resumen: es un sitio pequeño con una sola persona
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+  related_issues: false
+  related_prs: false
+  suggested_labels: false
+  suggested_reviewers: false
+  in_progress_fortune: false
+
+  path_instructions:
+    - path: "src/**"
+      instructions: |
+        Sitio estático bilingüe con Astro 4 y Tailwind 3. Español en `/` e
+        inglés en `/en/`.
+        - Todo texto visible sale de `src/i18n/ui.ts` o `src/data/`, con sus
+          versiones `es` y `en`, y las dos dicen lo mismo. Los ids de sección
+          quedan en español en ambos idiomas.
+        - El teléfono no se publica: el contacto es solo por correo.
+    - path: "src/**/*.astro"
+      instructions: |
+        - El sitio usa ViewTransitions: los scripts deben seguir funcionando
+          después de navegar, sin registrar listeners dos veces.
+        - Revisa accesibilidad (foco visible, nombre accesible, contraste en
+          modo claro y oscuro, `prefers-reduced-motion`).
+        - `set:html` solo recibe texto que pasó por `rich()` o el JSON-LD.
+    - path: "src/layouts/Layout.astro"
+      instructions: |
+        Canonical, `hreflang`, Open Graph y JSON-LD deben coincidir con el
+        idioma de la página. El tema se aplica antes del primer pintado.
+    - path: "src/i18n/markdown.ts"
+      instructions: |
+        Genera `/llms.txt`, `/index.md` y `/en.md`. Debe decir lo mismo que la
+        página HTML; el correo y los enlaces están repetidos en los componentes.
