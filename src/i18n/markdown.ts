@@ -23,7 +23,7 @@ const projectLinks = (project: ProjectEntry, lang: Lang) => {
   const t = ui[lang]
   const links = [
     project.github && `[${t["projects.code"]}](${project.github})`,
-    project.link && `[${t["projects.demo"]}](${project.link})`,
+    project.link && `[${project.linkLabel?.[lang] ?? t["projects.demo"]}](${project.link})`,
   ].filter(Boolean)
   return links.join(" · ")
 }
