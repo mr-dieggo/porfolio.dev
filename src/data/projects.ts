@@ -61,6 +61,8 @@ export interface ProjectEntry {
   image?: Localized
   tags: TagKey[]
   link?: string
+  /** Text of the link button, when it is not a demo */
+  linkLabel?: Localized
   github?: string
   note?: Localized
   experiment?: boolean
@@ -108,6 +110,8 @@ export const projects = [
       es: "Bot de código abierto que reúne ofertas de 10 portales de empleo y las publica en Discord. Como colaborador integré 5 de esos portales (Trabajando.com, BNE, Laborum, Freehire y Empleos Públicos), agregué filtros de exclusión por servidor y, tras auditar el código, corregí problemas de seguridad en el bot y sus proxies.",
       en: "Open source bot that gathers postings from 10 job boards and publishes them on Discord. As a contributor I integrated 5 of those boards (Trabajando.com, BNE, Laborum, Freehire and Empleos Públicos), added per-server exclusion filters and, after auditing the code, fixed security issues in the bot and its proxies.",
     },
+    link: "https://jobsniper.nikomalek.dev/",
+    linkLabel: { es: "Ver sitio", en: "Visit site" },
     github: "https://github.com/NikoMalek/job-sniper-discord-bot",
     image: { es: "/projects/job-sniper.svg", en: "/projects/job-sniper.en.svg" },
     tags: ["GO", "SQLITE", "CLOUDFLARE", "DOCKER"],
